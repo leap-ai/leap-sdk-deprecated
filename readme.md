@@ -1,3 +1,6 @@
+> **Deprecated SDK.** The setup instructions below are historical. Do not install this package for a new app.
+> Use the [current Leap API](https://www.tryleap.ai/docs/quickstart), [JavaScript image template](https://github.com/leap-ai/flux-image-studio) or [MCP client](https://github.com/leap-ai/leap-mcp-quote-lab).
+
 # Leap SDK
 
 The Leap SDK enables you to easily integrate AI powered image generation, fine tuning, and editing into your app.
