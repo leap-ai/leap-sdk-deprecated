@@ -1,60 +1,28 @@
-> **Deprecated SDK.** The setup instructions below are historical. Do not install this package for a new app.
-> Use the [current Leap API](https://www.tryleap.ai/docs/quickstart), [JavaScript image template](https://github.com/leap-ai/flux-image-studio) or [MCP client](https://github.com/leap-ai/leap-mcp-quote-lab).
+# Leap JavaScript SDK (retired)
 
-# Leap SDK
+This package used an earlier Leap API. For a new app, use [the current API quickstart](https://www.tryleap.ai/docs/quickstart?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=legacy_sdk) or [start with a working JavaScript app](https://github.com/leap-ai/flux-image-studio). Keep API keys on your server.
 
-The Leap SDK enables you to easily integrate AI powered image generation, fine tuning, and editing into your app.
+## Find public models
 
-Getting Started
+This command works without an API key. It lists the current model IDs and prices.
 
-To get started with our server-side SDK, simply install it using your preferred package manager.
-
-NPM: <https://www.npmjs.com/package/@leap-ai/sdk>
-API Reference:<https://docs.tryleap.ai/reference>
-
-### Installation
-
-**Npm:**
-
-```shell
-npm i @leap-ai/sdk
+```sh
+curl -fsS https://api.tryleap.ai/v1/public/models \
+  | jq '.data[] | {id, pricing}'
 ```
 
-**Yarn:**
+Read the input fields for a specific model before you submit a request. For example, [FLUX.2 Pro](https://api.tryleap.ai/v1/public/models/black-forest-labs/flux-2-pro) accepts a prompt and an optional seed.
 
-```shell
-yarn add @leap-ai/sdk
-```
+## Move from training to a reference photo
 
-After installing the package, you can initialize it on a server-side route by initializing a new instance of `Leap`, for example:
+The current API has no equivalent of the old `getTrainingJob` method. A historical training ID cannot be used as a generation ID. [Avatars](https://github.com/leap-ai/leap-ai-avatars) shows how to use a single reference photo for an avatar or headshot without training a model.
 
-```typescript
-import { Leap } from "@leap-ai/sdk";
+## Wait for audio and other results
 
-const leap = new Leap("YOUR_API_KEY");
-```
+For a new [audio request](https://www.tryleap.ai/docs/examples/speech-and-music), save the ID from `POST /v1/generations`. A queued or running job may have no output yet. Read `GET /v1/generations/{id}` at the interval in `Retry-After`. When the status is `succeeded`, save the file from `output[0].url`. Stop on `failed` or `canceled`.
 
-Optionally, we can also set the leap instance to default to a public model by using the `setPublicModel` method - this way you won't have to provide it on each generation request;
+The [status and recovery guide](https://www.tryleap.ai/docs/generations) explains the current response format. [Contact support](https://www.tryleap.ai/docs/support) for historical runs. Keep keys, signed URLs and personal files out of public issues.
 
-```typescript
-// Set the current model to Stable Diffusion 1.5
-leap.usePublicModel("sd-1.5");
-```
+## Maintaining an existing installation
 
-### Generating Your First Image
-
-Once initialized, you can begin calling Leap methods on your API endpoints. For example, to generate an image you can simply use:
-
-```javascript
-//...Inside your API handler
-
-// Generate Image
-const result = await leap.generate.generateImage({
-  prompt: "A cat",
-});
-
-if (result) {
-  // Print the first image's uri
-  console.log(result.images[0].uri);
-}
-```
+The [previous README](https://github.com/leap-ai/leap-sdk-deprecated/blob/ffd6c4ec22235be5d8a4c834df3271ae144c65a8/readme.md) is available for historical reference. Do not enter a current key into the old application. The original source, package metadata and history remain available.
